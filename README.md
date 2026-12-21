@@ -82,7 +82,7 @@ Outcome labels:
 | single-source | Only one team produced a valid answer |
 | no-answer | Neither team produced a valid answer |
 
-## past.dev challenge
+## Memory isolation with past.dev
 
 ### Agents
 
@@ -114,7 +114,7 @@ Every agent is a past.dev identity with two traits: its department and its role.
 
 - **I-1: a read boundary is only as strong as the identity on the request.** past.dev trusts the identity the caller names, and one project key reaches every audience. Our answer is that no agent holds the key. Only the gateway does, and on Modal it takes identity from a header Modal sets. The log keeps I-1 open, because no test has had an agent name another identity directly.
 - **I-2: a write without an audience is readable by everyone.** M-1 confirmed it: a fact with no audience was read by the other department's worker and by an unknown identity. The single write path above is the guard.
-- **I-3: memory is not instant.** Derived memory is built in the background. The delay with many writes queued has not been measured. The event brief asks for tens of documents; one test run wrote 245 facts.
+- **I-3: memory is not instant.** Derived memory is built in the background. The delay with many writes queued has not been measured. One test run wrote 245 facts.
 - **Results need checking.** With little memory, a read returned everything the reader was allowed to see, whatever the question. A worker asked about another department's value and got six results, none containing it (M-1).
 
 ## Where Exa is used

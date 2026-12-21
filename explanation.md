@@ -15,7 +15,7 @@ Nothing in this file is called a result unless a run produced it.
 
 ## 1. What the lab is
 
-A research lab run by AI agents, built for one question: can a team of agents reproduce computational biology analyses better than the best single model? (Track 3 of the hackathon.)
+A research lab run by AI agents, built for one question: can a team of agents reproduce computational biology analyses better than the best single model?
 
 **The idea in one sentence.** Agents are kept blind to each other on purpose, so that when two teams agree it means something, and when they disagree the lab knows exactly where to look.
 
@@ -104,7 +104,7 @@ So a worker never reads another department's raw memory. If department A learns 
 ## 4. Decision log
 
 **D-1 · Nov 14, 11:20 · Decided · Start from an empty repository.**
-This repository was created during the event. Before the event we rehearsed an agent-run lab in a separate, private repository. No file from the rehearsal is in this one. Where a lesson from the rehearsal shapes a decision, the entry says so.
+This repository was created on Nov 14, 2026. An agent-run lab was rehearsed earlier in a separate, private repository. No file from the rehearsal is in this one. Where a lesson from the rehearsal shapes a decision, the entry says so.
 
 **D-2 · Nov 14, 11:20 · Decided · Exa for research, past.dev for memory.**
 These are the two main tools. Exa is how agents find outside sources. past.dev is the shared memory. Each must be part of the main loop, not a side feature.
@@ -121,11 +121,11 @@ We use Modal if it does something the lab needs and a laptop cannot. We do not a
 **D-6 · Nov 14, 11:20 · Decided · Keep this log.**
 Every agent decision, layout change, observation, idea, issue and source goes here, at the time it happens.
 
-**D-7 · Nov 14, 12:05 · Decided · Enter Track 3, AI Scientist Swarms.**
-The lab reproduces computational biology analyses and is compared with a single agent on the same model and budget. The track's own benchmark, BixBench3, is one project and not the main one: each of its 20 studies needs a large machine for up to a day.
+**D-7 · Nov 14, 12:05 · Decided · Scope: agent teams for computational biology.**
+The lab reproduces computational biology analyses and is compared with a single agent on the same model and budget. BixBench3 is one benchmark and not the main one: each of its 20 studies needs a large machine for up to a day.
 
 **D-8 · Nov 14, 12:12 · Decided · Blind replication, with more teams only on disagreement.**
-Design in section 1. Considered and not chosen as the core: a "court" where one team proposes and a critic team attacks (close to the POPPER paper the track cites, so less new; its test step is kept as the referee). Considered and limited: more teams per study. Each extra team adds its full cost, and in the rehearsal 56 agent runs scored the same as one. So a study starts with two teams and a third is called only when needed; the lab grows by running several studies at once.
+Design in section 1. Considered and not chosen as the core: a "court" where one team proposes and a critic team attacks (close to the POPPER paper, so less new; its test step is kept as the referee). Considered and limited: more teams per study. Each extra team adds its full cost, and in the rehearsal 56 agent runs scored the same as one. So a study starts with two teams and a third is called only when needed; the lab grows by running several studies at once.
 
 **D-9 · Nov 14, 12:18 · Decided · Which benchmarks, and what we may claim.**
 Three Opus scouts reviewed about 40 benchmarks with Exa (M-4; reports in `research/scouting/`). Chosen:
@@ -202,7 +202,7 @@ The team's aim is several projects at once, each on a benchmark that is not alre
 |---|---|---|
 | GeneBench-Pro public | 10 | In. Running. Hardest: nothing has passed the two development problems |
 | scBench | 36 | In. Staged and wired; published single models pass roughly a third to two thirds |
-| BioDSA-1K | 40 sampled from about 1,000 | In. Each task is a biomedical claim to judge True, False or Not verifiable against data tables. It is the track's question in its plainest form: rejecting claims the data does not support. Exact labels, small tables |
+| BioDSA-1K | 40 sampled from about 1,000 | In. Each task is a biomedical claim to judge True, False or Not verifiable against data tables. It is the lab's question in its plainest form: rejecting claims the data does not support. Exact labels, small tables |
 | GenoTEX | a few traits | Later, if usage allows: 2 to 3 hours of setup; its expert answers ship in the same download as the inputs |
 | CloningQA | 14 | Out for now: too few tasks to show a difference |
 | VariantBench | 6 | Out for now: too few tasks, 34 GB of memory per task in the reference setup |
@@ -234,7 +234,7 @@ The account's Fable allowance ran out twenty minutes into running both test sets
 What this means for reading the results: BioDSA-1K asks whether a Fable lab beats Fable alone. scBench now asks a different question: whether a lab of the weaker model, with search and a Fable director, can match the stronger model alone. The scBench pilot (M-12) was run with Fable analysts, so its three development tasks are not a pilot of this configuration; we say so here and will say so in the results.
 
 **D-22 · Nov 14, 16:45 · Decided · A web front end that replays the lab's runs.**
-Why: judges should be able to see the lab's method, not only read about it. In `web/`, the lab is drawn as a pixel-art floor: each agent is a person at a desk in its department (director's office, library, Team A, Team B, referee, Team C, memory vault, and a room of solo agents for comparison). The replay is driven by a run's own event log, so every walk and every flying note is a real event: a librarian carries findings to the director when the director's briefing starts, the director walks to a desk when a question passes the leak check, and the two teams' answers meet only at a hatch in the wall between their rooms. Clicking a person shows its role, model, what it is doing, the articles it found with Exa, its memory notes and what the director passed to it.
+Why: readers should be able to see the lab's method, not only read about it. In `web/`, the lab is drawn as a pixel-art floor: each agent is a person at a desk in its department (director's office, library, Team A, Team B, referee, Team C, memory vault, and a room of solo agents for comparison). The replay is driven by a run's own event log, so every walk and every flying note is a real event: a librarian carries findings to the director when the director's briefing starts, the director walks to a desk when a question passes the leak check, and the two teams' answers meet only at a hatch in the wall between their rooms. Clicking a person shows its role, model, what it is doing, the articles it found with Exa, its memory notes and what the director passed to it.
 Visitors can ask any agent a question. The answer comes from Claude playing that agent, given only what that agent could read at that moment of the replay, under the same rule as section 3: Team B asked about Team A says it cannot see Team A's work. A lab guide answers from the whole log, including grades, and says no agent saw them. Without the local server the page answers from the log without a model.
 Data: `web/build_data.py` reads only `events.jsonl`, `study.json`, `results.json` and `records/exa_calls.jsonl`, never `data/` or workspaces, and drops local paths. The test run (`results/test-v2`) is the default; a run still in `runs/` appears live when the server runs.
 Status: built; the server's 44 tests pass, and one question through the Claude command-line tool was answered in about 5 seconds and respected the boundary. Not a measurement of the lab.
@@ -251,9 +251,9 @@ What we expect, written before any run: the reviews will catch some format probl
 Status: built and tested with scripted agents (10 new tests; 266 tests pass); one free end-to-end run with the scripted backend went library, library review, briefing, analysis, both team reviews, a delivered note, a revision, then the question round. No run with real agents yet. The web floor (D-21) shows heads in runs that have them: a desk at the back of the room each head runs, a walk to the scientist it reviews, its notes as envelopes, and a red cross when the lab holds a note back. Visitors' questions to a head are answered from everything a head can read, without the grades.
 
 **D-24 · Nov 14, 17:30 · Decided · The demo plays 5 recorded minutes, not a live lab.**
-Why: by judging time the research will be over, so nothing on the floor would be moving live. Every run is already recorded event by event in its `events.jsonl`; the demo now opens on a 5-minute clip of one and loops it. `web/make_demo.py` chooses the clip by scoring every 5-minute window on what a viewer sees move (walks, notes and answers in flight, comparisons, referee verdicts, results), with a bonus for each kind of interaction.
+Why: by the time anyone watches, the research will be over, so nothing on the floor would be moving live. Every run is already recorded event by event in its `events.jsonl`; the demo now opens on a 5-minute clip of one and loops it. `web/make_demo.py` chooses the clip by scoring every 5-minute window on what a viewer sees move (walks, notes and answers in flight, comparisons, referee verdicts, results), with a bonus for each kind of interaction.
 The clip for now: the busiest 5 minutes of all runs, GeneBench-Pro test run, Nov 14, 3:12 to 3:17 PM: 67 questions delivered, 74 notes passed down, 11 comparisons, 3 referees assigned, 2 verdicts, 4 studies finished.
-At the end of the event: if the final results are what we present, `python3 web/make_demo.py --run results/<final run> --last` switches the demo to the last 5 minutes of the final run, which end on the grading and a results card with the counts as graded.
+Once the final results are in, `python3 web/make_demo.py --run results/<final run> --last` switches the demo to the last 5 minutes of the final run, which end on the grading and a results card with the counts as graded.
 Status: built; 7 tests for the clip choice pass.
 
 ## 5. Agent observations
